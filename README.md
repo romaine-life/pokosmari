@@ -5,7 +5,7 @@ overworld, meet wild creatures in tall grass, battle and catch them, beat eight 
 and the High Council. A playthrough takes 5 to 10 hours. Every creature comes from
 [pokemon-generator](https://forgejo.romaine.life/romaine-life/pokemon-generator), and the
 world, story, music and art are original. It runs on romaine.life's AKS cluster at
-https://pokosmari.romaine.life ([PG-1](https://openproject.home.romaine.life/wp/PG-1)).
+<https://pokosmari.romaine.life> ([PG-1](https://openproject.home.romaine.life/wp/PG-1)).
 
 ## Playing
 
