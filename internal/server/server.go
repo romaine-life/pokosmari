@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/romaine-life/logline"
+	"forgejo.romaine.life/ordos/logline"
 )
 
 // Config is what the server needs from its environment.
