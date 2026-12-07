@@ -1,0 +1,40 @@
+[package]
+name = "pokosmari"
+version = "0.1.0"
+edition = "2024"
+description = "A monster-catching RPG in the browser: the server that hands out its files, and the dex it builds from pokemon-generator"
+repository = "https://forgejo.romaine.life/romaine-life/pokosmari"
+publish = false
+default-run = "pokosmari"
+
+[lib]
+name = "pokosmari"
+
+[[bin]]
+name = "pokosmari"
+path = "src/main.rs"
+
+[[bin]]
+name = "species"
+path = "src/bin/species.rs"
+
+[dependencies]
+# The game's creatures: the generator at a pinned tag, so a family changes only when the pin
+# is taken up and the dex rebuilt (cargo run --bin species).
+pokemon-generator = { git = "https://forgejo.romaine.life/romaine-life/pokemon-generator", tag = "v0.1.11" }
+# The site's HTTP; tower's oneshot drives it without a network in --self-test and the tests.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+# Each request's log line, in the house's format, stamped with the local time.
+logline = { git = "https://forgejo.romaine.life/ix/logline", tag = "v0.1.14" }
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+# The dex, the roster and the game's error reports.
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[profile.release]
+strip = true
+
+# A worktree sits inside the main checkout: this keeps cargo from looking up into it.
+[workspace]

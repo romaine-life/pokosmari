@@ -23,7 +23,7 @@ computer.
 
 ## How it fits together
 
-The server is one Go binary that hands out the game's files and logs the errors the game
+The server is one Rust binary that hands out the game's files and logs the errors the game
 reports, to stdout as the estate's standard line
 ([logline](https://forgejo.romaine.life/ix/logline)). The game is plain
 JavaScript modules the browser loads directly, with no bundler; `tsc` type-checks them
@@ -32,9 +32,9 @@ its parts, and `docs/world.md` the region, story and level curve.
 
 | Path | Holds |
 | --- | --- |
-| `internal/species/roster.json` | The 56 creature families: each is a pokemon-generator seed and type |
-| `internal/species`, `cmd/species` | Builds the dex, `web/static/data/species.json`, from the roster with the generator at the version `go.mod` pins |
-| `internal/server`, `cmd/pokosmari` | The routes: the page, the game's files under `/v/<release>/`, `POST /api/errors`, `/healthz`; `--self-test` |
+| `src/species/roster.json` | The 56 creature families: each is a pokemon-generator seed and type |
+| `src/species`, `src/bin/species.rs` | Builds the dex, `web/static/data/species.json`, from the roster with the generator at the tag `Cargo.toml` pins |
+| `src/server.rs`, `src/main.rs`, `src/selftest.rs` | The routes (axum; `web/static` is built into the binary by `build.rs`): the page, the game's files under `/v/<release>/`, `POST /api/errors`, `/healthz`; `--self-test` |
 | `web/static/src/core` | The 60-steps-a-second loop, input, layers and the async flows that drive scripts and menus |
 | `web/static/src/world` | Maps at runtime and the overworld: walking, edges, warps, ledges, surfing, trainers' sight, encounters |
 | `web/static/src/script` | `ScriptContext`, the API map scripts use |
@@ -45,27 +45,27 @@ its parts, and `docs/world.md` the region, story and level curve.
 | `web/test` | `node --test` checks: battle rules, data, maps (every warp, edge, trainer and item resolves, every map is reachable), art, sound, every map script run by a bot, and the opening played headless |
 | `web/test/harness` | The real game in Node with a software canvas: scripted presses, PNG screenshots, no window or sound |
 
-The creatures are fixed by the generator's version in `go.mod`, not by whatever the
-generator does today: taking up a new generator release means `go get` the new version,
-`go run ./cmd/species` and committing the rebuilt dex, and `go test` fails if the
-committed dex doesn't match the roster.
+The creatures are fixed by the generator's tag in `Cargo.toml`, not by whatever the
+generator does today: taking up a new generator release means moving that tag
+(`cargo update -p pokemon-generator`), `cargo run --bin species` and committing the rebuilt
+dex, and `cargo test` fails if the committed dex doesn't match the roster.
 
 ## Running and testing
 
 ```sh
-go test ./...
+cargo test
 (cd web && npm ci && npm run lint && npm test)
-go run ./cmd/pokosmari            # http://localhost:8080
-go run ./cmd/pokosmari --self-test
-go run ./cmd/species              # rebuild the dex from the roster
-go run ./cmd/species --pick       # choose a new roster (replaces roster.json)
+cargo run                             # http://localhost:8080
+cargo run -- --self-test
+cargo run --bin species               # rebuild the dex from the roster
+cargo run --bin species -- --pick     # choose a new roster (replaces roster.json)
 ```
 
 ## How it ships
 
-CI comes from the pipeline-templates suites `go`, `web-app` (with `web-image`) and
-`cluster-service`, selected by this repository's entry in pipeline-templates' `fleet.json`.
-A pull request runs the Go tests, the game's type check and tests, renders and checks
+CI comes from the pipeline-templates suites `rust` (`rust-test-linux`), `web-app` (with
+`web-image`) and `cluster-service`, selected by this repository's topics in
+infra-bootstrap's `tofu/forgejo-repositories.tf`. A pull request runs the Rust tests, the game's type check and tests, renders and checks
 `k8s/`, and builds the image and runs its `--self-test`. A merge publishes
 `romainecr.azurecr.io/pokosmari` and opens a pin PR that rewrites the image in
 `k8s/values.yaml` to the new tag and digest. Argo CD runs `k8s/` from its Application in
