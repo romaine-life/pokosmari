@@ -1,6 +1,6 @@
 # The image by tag and digest, rewritten by the suite's pin PR on each release. The first
 # release's pin PR replaces this placeholder, which names no image.
-image: romainecr.azurecr.io/pokosmari:v0.1.15@sha256:46e3f0e6646fa1868a00ef7b6b2ad479b03b0f359af915535988c8299161e172
+image: romainecr.azurecr.io/pokosmari:v0.1.16@sha256:d6f0632f2100f1d62f04d2c9e072da0ce972c20ddfcfa5a54a890e3417690d9d
 imagePullPolicy: IfNotPresent
 
 replicas: 2
