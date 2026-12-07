@@ -8,7 +8,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"forgejo.romaine.life/ordos/logline"
+	"forgejo.romaine.life/ix/logline"
 )
 
 func newTest(t *testing.T, version string) (http.Handler, *bytes.Buffer) {

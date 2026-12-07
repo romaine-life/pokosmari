@@ -22,7 +22,7 @@ import (
 	"syscall"
 	"time"
 
-	"forgejo.romaine.life/ordos/logline"
+	"forgejo.romaine.life/ix/logline"
 	"github.com/romaine-life/pokosmari/internal/server"
 	"github.com/romaine-life/pokosmari/web"
 )
