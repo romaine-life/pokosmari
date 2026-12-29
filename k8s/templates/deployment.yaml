@@ -17,6 +17,8 @@ spec:
       maxUnavailable: 0
   template:
     metadata:
+      annotations:
+        romaine.life/source: our own git, by the tailnet # since 2026-12-29 (romaine-life/infra-bootstrap, k8s/argocd/home-git.yaml)
       labels:
         app: pokosmari
     spec:
